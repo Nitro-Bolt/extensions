@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "strict": true,
+    "exactOptionalPropertyTypes": true
+  },
+  "include": [
+    "../node_modules/@nitro-bolt/types/types/scratch-vm-extension.d.ts",
+    "../node_modules/@nitro-bolt/types/types/scratchx-extension.d.ts",
+    "../globals.d.ts",
+    "../extensions/**/*.ts"
+  ]
+}

@@ -69,7 +69,7 @@ jobs:
             sed -e 's/^\[warn] \(.*\)$/::warning file=\1,line=1::File was not formatted with prettier. Usually, commenting !format will fix this./' \
           ))
 
-  type-warnings:
+  typecheck:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -85,8 +85,8 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      - name: Generate type warnings
-        run: node development/ci-generate-type-warnings.js
+      - name: Check types
+        run: pnpm run typecheck
         env:
           PR_NUMBER: "${{ github.event.number }}"
           GH_REPO: "${{ github.repository }}"
