@@ -7975,12 +7975,12 @@ Enjoy!! :D
                 blockIconURI: blockIconURI,
                 blocks: [{
                         blockType: Scratch.BlockType.LABEL,
-                        text: 'Display'
+                        text: Scratch.translate('Display')
                     },
                     {
                         opcode: 'setText',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'show text [TEXT]',
+                        text: Scratch.translate('show text [TEXT]'),
                         arguments: {
                             TEXT: {
                                 type: Scratch.ArgumentType.STRING,
@@ -7991,7 +7991,7 @@ Enjoy!! :D
                     {
                         opcode: 'appendText',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'append text [TEXT]',
+                        text: Scratch.translate('append text [TEXT]'),
                         arguments: {
                             TEXT: {
                                 type: Scratch.ArgumentType.STRING,
@@ -8002,7 +8002,7 @@ Enjoy!! :D
                     {
                         opcode: 'addLine',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'add line [TEXT]',
+                        text: Scratch.translate('add line [TEXT]'),
                         arguments: {
                             TEXT: {
                                 type: Scratch.ArgumentType.STRING,
@@ -8013,21 +8013,21 @@ Enjoy!! :D
                     {
                         opcode: 'clearText',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'show sprite (hide text)'
+                        text: Scratch.translate('show sprite (hide text)')
                     },
                     {
                         opcode: 'renderNow',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'refresh text'
+                        text: Scratch.translate('refresh text')
                     },
                     {
                         blockType: Scratch.BlockType.LABEL,
-                        text: 'Style'
+                        text: Scratch.translate('Style')
                     },
                     {
                         opcode: 'setBaseColor',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set text color to [COLOR]',
+                        text: Scratch.translate('set text color to [COLOR]'),
                         arguments: {
                             COLOR: {
                                 type: Scratch.ArgumentType.COLOR
@@ -8037,7 +8037,7 @@ Enjoy!! :D
                     {
                         opcode: 'setBaseSize',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set text size to [SIZE]',
+                        text: Scratch.translate('set text size to [SIZE]'),
                         arguments: {
                             SIZE: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -8048,7 +8048,7 @@ Enjoy!! :D
                     {
                         opcode: 'setFont',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set font to [FONT]',
+                        text: Scratch.translate('set font to [FONT]'),
                         arguments: {
                             FONT: {
                                 type: Scratch.ArgumentType.STRING,
@@ -8060,7 +8060,7 @@ Enjoy!! :D
                     {
                         opcode: 'setAlign',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'align text [ALIGN]',
+                        text: Scratch.translate('align text [ALIGN]'),
                         arguments: {
                             ALIGN: {
                                 type: Scratch.ArgumentType.STRING,
@@ -8072,7 +8072,7 @@ Enjoy!! :D
                     {
                         opcode: 'setSmoothing',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'smoothing [ENABLED]',
+                        text: Scratch.translate('smoothing [ENABLED]'),
                         hideFromPalette: true,
                         arguments: {
                             ENABLED: {
@@ -8085,7 +8085,7 @@ Enjoy!! :D
                     {
                         opcode: 'setSmoothingForThisSprite',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'turn smoothing [ENABLED] for [SPRITE]',
+                        text: Scratch.translate('turn smoothing [ENABLED] for [SPRITE]'),
                         arguments: {
                             ENABLED: {
                                 type: Scratch.ArgumentType.STRING,
@@ -8102,7 +8102,7 @@ Enjoy!! :D
                     {
                         opcode: 'setGlobalTextResolution',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set text resolution [RESOLUTION]',
+                        text: Scratch.translate('set text resolution [RESOLUTION]'),
                         arguments: {
                             RESOLUTION: {
                                 type: Scratch.ArgumentType.STRING,
@@ -8114,7 +8114,7 @@ Enjoy!! :D
                     {
                         opcode: 'setTextResolutionForSprite',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set text resolution [RESOLUTION] for [SPRITE]',
+                        text: Scratch.translate('set text resolution [RESOLUTION] for [SPRITE]'),
                         arguments: {
                             RESOLUTION: {
                                 type: Scratch.ArgumentType.STRING,
@@ -8131,7 +8131,7 @@ Enjoy!! :D
                     {
                         opcode: 'getTextResolution',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'text resolution for [TARGET]',
+                        text: Scratch.translate('text resolution for [TARGET]'),
                         arguments: {
                             TARGET: {
                                 type: Scratch.ArgumentType.STRING,
@@ -8143,7 +8143,7 @@ Enjoy!! :D
                     {
                         opcode: 'getTextImageURI',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'text image data URI of [SPRITE]',
+                        text: Scratch.translate('text image data URI of [SPRITE]'),
                         arguments: {
                             SPRITE: {
                                 type: Scratch.ArgumentType.STRING,
@@ -8155,7 +8155,7 @@ Enjoy!! :D
                     {
                         opcode: 'setOffscreenCulling',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'offscreen culling (experimental) [ENABLED]',
+                        text: Scratch.translate('offscreen culling (experimental) [ENABLED]'),
                         arguments: {
                             ENABLED: {
                                 type: Scratch.ArgumentType.STRING,
@@ -8167,7 +8167,7 @@ Enjoy!! :D
                     {
                         opcode: 'setEmojiMode',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set emoji mode to [MODE]',
+                        text: Scratch.translate('set emoji mode to [MODE]'),
                         arguments: {
                             MODE: {
                                 type: Scratch.ArgumentType.STRING,
@@ -8179,7 +8179,7 @@ Enjoy!! :D
                     {
                         opcode: 'setGrowDownwardOnly',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'grow downward only [ENABLED]',
+                        text: Scratch.translate('grow downward only [ENABLED]'),
                         arguments: {
                             ENABLED: {
                                 type: Scratch.ArgumentType.STRING,
@@ -8190,12 +8190,12 @@ Enjoy!! :D
                     },
                     {
                         blockType: Scratch.BlockType.LABEL,
-                        text: 'Typing'
+                        text: Scratch.translate('Typing')
                     },
                     {
                         opcode: 'typeText',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'type [TEXT]',
+                        text: Scratch.translate('type [TEXT]'),
                         arguments: {
                             TEXT: {
                                 type: Scratch.ArgumentType.STRING,
@@ -8206,7 +8206,7 @@ Enjoy!! :D
                     {
                         opcode: 'typeNewLine',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'type new line [TEXT]',
+                        text: Scratch.translate('type new line [TEXT]'),
                         arguments: {
                             TEXT: {
                                 type: Scratch.ArgumentType.STRING,
@@ -8217,7 +8217,7 @@ Enjoy!! :D
                     {
                         opcode: 'typeAppendText',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'type and append [TEXT]',
+                        text: Scratch.translate('type and append [TEXT]'),
                         arguments: {
                             TEXT: {
                                 type: Scratch.ArgumentType.STRING,
@@ -8229,23 +8229,23 @@ Enjoy!! :D
                     {
                         opcode: 'skipTyping',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'skip typing'
+                        text: Scratch.translate('skip typing')
                     },
                     {
                         opcode: 'stopTyping',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'stop typing'
+                        text: Scratch.translate('stop typing')
                     },
                     {
                         opcode: 'isTyping',
                         blockType: Scratch.BlockType.BOOLEAN,
-                        text: 'is typing?'
+                        text: Scratch.translate('is typing?')
                     },
 					'---',
                     {
                         opcode: 'setTypingSpeed',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set typing speed for [GROUP] characters to [SECONDS] seconds',
+                        text: Scratch.translate('set typing speed for [GROUP] characters to [SECONDS] seconds'),
                         arguments: {
                             GROUP: {
                                 type: Scratch.ArgumentType.STRING,
@@ -8261,7 +8261,7 @@ Enjoy!! :D
                     {
                         opcode: 'setAllTypingSpeeds',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set typing speed for all categories to [SECONDS] seconds',
+                        text: Scratch.translate('set typing speed for all categories to [SECONDS] seconds'),
                         arguments: {
                             SECONDS: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -8272,7 +8272,7 @@ Enjoy!! :D
                     {
                         opcode: 'setCustomTypingSpeed',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set typing speed for custom characters [CHARS] to [SECONDS] seconds',
+                        text: Scratch.translate('set typing speed for custom characters [CHARS] to [SECONDS] seconds'),
                         arguments: {
                             CHARS: {
                                 type: Scratch.ArgumentType.STRING,
@@ -8290,23 +8290,23 @@ Enjoy!! :D
                         blockType: Scratch.BlockType.EVENT,
                         isEdgeActivated: false,
                         shouldRestartExistingThreads: false,
-                        text: 'on character type'
+                        text: Scratch.translate('on character type')
                     },
                     {
                         opcode: 'onTypingFinished',
                         blockType: Scratch.BlockType.EVENT,
                         isEdgeActivated: false,
                         shouldRestartExistingThreads: false,
-                        text: 'when typing finishes'
+                        text: Scratch.translate('when typing finishes')
                     },
                     {
                         blockType: Scratch.BlockType.LABEL,
-                        text: 'Text Shadow'
+                        text: Scratch.translate('Text Shadow')
                     },
                     {
                         opcode: 'setTextShadowEnabled',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'text shadow [ENABLED]',
+                        text: Scratch.translate('text shadow [ENABLED]'),
                         arguments: {
                             ENABLED: {
                                 type: Scratch.ArgumentType.STRING,
@@ -8319,7 +8319,7 @@ Enjoy!! :D
                     {
                         opcode: 'setTextShadowColor',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set shadow color to [COLOR]',
+                        text: Scratch.translate('set shadow color to [COLOR]'),
                         arguments: {
                             COLOR: {
                                 type: Scratch.ArgumentType.COLOR
@@ -8329,7 +8329,7 @@ Enjoy!! :D
                     {
                         opcode: 'setTextShadowOpacity',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set shadow opacity to [PCT] %',
+                        text: Scratch.translate('set shadow opacity to [PCT] %'),
                         arguments: {
                             PCT: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -8340,7 +8340,7 @@ Enjoy!! :D
                     {
                         opcode: 'setTextShadowBlur',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set shadow blur to [BLUR]',
+                        text: Scratch.translate('set shadow blur to [BLUR]'),
                         arguments: {
                             BLUR: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -8351,7 +8351,7 @@ Enjoy!! :D
                     {
                         opcode: 'setTextShadowOffset',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set shadow offset x [X] y [Y]',
+                        text: Scratch.translate('set shadow offset x [X] y [Y]'),
                         arguments: {
                             X: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -8365,12 +8365,12 @@ Enjoy!! :D
                     },
                     {
                         blockType: Scratch.BlockType.LABEL,
-                        text: 'Text Background'
+                        text: Scratch.translate('Text Background')
                     },
                     {
                         opcode: 'setTextBackgroundEnabled',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'text background [ENABLED]',
+                        text: Scratch.translate('text background [ENABLED]'),
                         arguments: {
                             ENABLED: {
                                 type: Scratch.ArgumentType.STRING,
@@ -8383,7 +8383,7 @@ Enjoy!! :D
                     {
                         opcode: 'setTextBackgroundColor',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set text background color to [COLOR]',
+                        text: Scratch.translate('set text background color to [COLOR]'),
                         arguments: {
                             COLOR: {
                                 type: Scratch.ArgumentType.COLOR
@@ -8393,7 +8393,7 @@ Enjoy!! :D
                     {
                         opcode: 'setTextBackgroundOpacity',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set text background opacity to [PCT] %',
+                        text: Scratch.translate('set text background opacity to [PCT] %'),
                         arguments: {
                             PCT: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -8404,7 +8404,7 @@ Enjoy!! :D
                     {
                         opcode: 'setTextBackgroundRadius',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set text background radius to [RADIUS]',
+                        text: Scratch.translate('set text background radius to [RADIUS]'),
                         arguments: {
                             RADIUS: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -8415,7 +8415,7 @@ Enjoy!! :D
                     {
                         opcode: 'setTextBackgroundPadding',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set text background padding to [PADDING]',
+                        text: Scratch.translate('set text background padding to [PADDING]'),
                         arguments: {
                             PADDING: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -8426,7 +8426,7 @@ Enjoy!! :D
                     {
                         opcode: 'setBackgroundBorder',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set background border color to [COLOR] size to [SIZE]',
+                        text: Scratch.translate('set background border color to [COLOR] size to [SIZE]'),
                         arguments: {
                             COLOR: {
                                 type: Scratch.ArgumentType.COLOR
@@ -8440,7 +8440,7 @@ Enjoy!! :D
                     {
                         opcode: 'setBackgroundBorderColor',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set background border color to [COLOR]',
+                        text: Scratch.translate('set background border color to [COLOR]'),
                         arguments: {
                             COLOR: {
                                 type: Scratch.ArgumentType.COLOR
@@ -8450,7 +8450,7 @@ Enjoy!! :D
                     {
                         opcode: 'setBackgroundBorderSize',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set background border size to [SIZE]',
+                        text: Scratch.translate('set background border size to [SIZE]'),
                         arguments: {
                             SIZE: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -8461,7 +8461,7 @@ Enjoy!! :D
                     {
                         opcode: 'setBackgroundBorderRoundness',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set background border roundness to [ROUNDNESS] %',
+                        text: Scratch.translate('set background border roundness to [ROUNDNESS] %'),
                         arguments: {
                             ROUNDNESS: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -8471,12 +8471,12 @@ Enjoy!! :D
                     },
                     {
                         blockType: Scratch.BlockType.LABEL,
-                        text: 'Text Border'
+                        text: Scratch.translate('Text Border')
                     },
                     {
                         opcode: 'setTextBorderEnabled',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'text border [ENABLED]',
+                        text: Scratch.translate('text border [ENABLED]'),
                         arguments: {
                             ENABLED: {
                                 type: Scratch.ArgumentType.STRING,
@@ -8488,7 +8488,7 @@ Enjoy!! :D
                     {
                         opcode: 'setTextBorderColor',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set text border color to [COLOR]',
+                        text: Scratch.translate('set text border color to [COLOR]'),
                         arguments: {
                             COLOR: {
                                 type: Scratch.ArgumentType.COLOR
@@ -8498,7 +8498,7 @@ Enjoy!! :D
                     {
                         opcode: 'setTextBorderOpacity',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set text border opacity to [PCT] %',
+                        text: Scratch.translate('set text border opacity to [PCT] %'),
                         arguments: {
                             PCT: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -8509,7 +8509,7 @@ Enjoy!! :D
                     {
                         opcode: 'setTextBorderSize',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set text border size to [SIZE]',
+                        text: Scratch.translate('set text border size to [SIZE]'),
                         arguments: {
                             SIZE: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -8519,12 +8519,12 @@ Enjoy!! :D
                     },
                     {
                         blockType: Scratch.BlockType.LABEL,
-                        text: 'Size Constraints'
+                        text: Scratch.translate('Size Constraints')
                     },
                     {
                         opcode: 'setMaxWidth',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set max width to [WIDTH]',
+                        text: Scratch.translate('set max width to [WIDTH]'),
                         arguments: {
                             WIDTH: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -8535,7 +8535,7 @@ Enjoy!! :D
                     {
                         opcode: 'setMaxHeight',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set max height to [HEIGHT]',
+                        text: Scratch.translate('set max height to [HEIGHT]'),
                         arguments: {
                             HEIGHT: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -8546,7 +8546,7 @@ Enjoy!! :D
                     {
                         opcode: 'setMaxDimensions',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set max width to [WIDTH] and max height to [HEIGHT]',
+                        text: Scratch.translate('set max width to [WIDTH] and max height to [HEIGHT]'),
                         arguments: {
                             WIDTH: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -8561,12 +8561,12 @@ Enjoy!! :D
                     {
                         opcode: 'clearMaxDimensions',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'remove max width and height bounds'
+                        text: Scratch.translate('remove max width and height bounds')
                     },
                     {
                         opcode: 'setLetterSpacing',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set letter spacing to [SPACE]',
+                        text: Scratch.translate('set letter spacing to [SPACE]'),
                         arguments: {
                             SPACE: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -8577,7 +8577,7 @@ Enjoy!! :D
                     {
                         opcode: 'setLineHeight',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set line height to [HEIGHT]',
+                        text: Scratch.translate('set line height to [HEIGHT]'),
                         arguments: {
                             HEIGHT: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -8588,7 +8588,7 @@ Enjoy!! :D
                     {
                         opcode: 'setListingPadding',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'listing padding [ENABLED]',
+                        text: Scratch.translate('listing padding [ENABLED]'),
                         arguments: {
                             ENABLED: {
                                 type: Scratch.ArgumentType.STRING,
@@ -8599,12 +8599,12 @@ Enjoy!! :D
                     },
                     {
                         blockType: Scratch.BlockType.LABEL,
-                        text: 'Settings'
+                        text: Scratch.translate('Settings')
                     },
                     {
                         opcode: 'setMasksToStageCoordinates',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'map masks to stage coordinates [ENABLED]',
+                        text: Scratch.translate('map masks to stage coordinates [ENABLED]'),
                         arguments: {
                             ENABLED: {
                                 type: Scratch.ArgumentType.STRING,
@@ -8616,12 +8616,12 @@ Enjoy!! :D
                     {
                         opcode: 'exportSettings',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'export settings as JSON'
+                        text: Scratch.translate('export settings as JSON')
                     },
                     {
                         opcode: 'applyExportSettings',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'apply JSON export settings [SETTINGS] to [SPRITE]',
+                        text: Scratch.translate('apply JSON export settings [SETTINGS] to [SPRITE]'),
                         arguments: {
                             SETTINGS: {
                                 type: Scratch.ArgumentType.STRING,
@@ -8636,12 +8636,12 @@ Enjoy!! :D
                     },
                     {
                         blockType: Scratch.BlockType.LABEL,
-                        text: 'Image Dictionary'
+                        text: Scratch.translate('Image Dictionary')
                     },
                     {
                         opcode: 'setImageEntry',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set image [NAME] to costume [COSTUME]',
+                        text: Scratch.translate('set image [NAME] to costume [COSTUME]'),
                         arguments: {
                             NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'logo' },
                             COSTUME: { type: Scratch.ArgumentType.STRING, menu: 'IMAGE_COSTUME' }
@@ -8650,13 +8650,13 @@ Enjoy!! :D
                     {
                         opcode: 'removeImageEntry',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'remove image [NAME]',
+                        text: Scratch.translate('remove image [NAME]'),
                         arguments: { NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'logo' } }
                     },
                     {
                         opcode: 'setImageEntrySize',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set size of icon [NAME] to [SIZE] %',
+                        text: Scratch.translate('set size of icon [NAME] to [SIZE] %'),
                         arguments: {
                             NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'logo' },
                             SIZE: { type: Scratch.ArgumentType.NUMBER, defaultValue: 100 }
@@ -8665,7 +8665,7 @@ Enjoy!! :D
                     {
                         opcode: 'setDefaultImageSize',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set default icon size to [SIZE] %',
+                        text: Scratch.translate('set default icon size to [SIZE] %'),
                         arguments: {
                             SIZE: { type: Scratch.ArgumentType.NUMBER, defaultValue: 100 }
                         }
@@ -8673,7 +8673,7 @@ Enjoy!! :D
                     {
                         opcode: 'setImageSmoothing',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'image smoothing [ENABLED]',
+                        text: Scratch.translate('image smoothing [ENABLED]'),
                         arguments: {
                             ENABLED: {
                                 type: Scratch.ArgumentType.STRING,
@@ -8685,7 +8685,7 @@ Enjoy!! :D
                     {
                         opcode: 'imageMarkup',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'icon [NAME] at size [SIZE] %',
+                        text: Scratch.translate('icon [NAME] at size [SIZE] %'),
                         arguments: {
                             NAME: { type: Scratch.ArgumentType.STRING, defaultValue: 'logo' },
                             SIZE: { type: Scratch.ArgumentType.STRING, menu: 'ICON_SIZE', defaultValue: 'default' }
@@ -8694,22 +8694,22 @@ Enjoy!! :D
                     {
                         opcode: 'exportImageDictionary',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'image dictionary as JSON'
+                        text: Scratch.translate('image dictionary as JSON')
                     },
                     {
                         opcode: 'applyImageDictionary',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'load image dictionary JSON [JSON]',
+                        text: Scratch.translate('load image dictionary JSON [JSON]'),
                         arguments: { JSON: { type: Scratch.ArgumentType.STRING, defaultValue: '{"version":1,"images":{}}' } }
                     },
                     {
                         blockType: Scratch.BlockType.LABEL,
-                        text: 'Tag Loops'
+                        text: Scratch.translate('Tag Loops')
                     },
                     {
                         opcode: 'repeatForTag',
                         blockType: Scratch.BlockType.LOOP,
-                        text: 'repeat for blocks in tag [TAG] [CHAR]',
+                        text: Scratch.translate('repeat for blocks in tag [TAG] [CHAR]'),
                         branchCount: 1,
                         hideFromPalette: nitroBolt,
                         arguments: {
@@ -8726,7 +8726,7 @@ Enjoy!! :D
                     {
                         opcode: 'repeatForTag_nitrobolt',
                         blockType: Scratch.BlockType.LOOP,
-                        text: 'repeat for blocks in tag [TAG] [CHAR]',
+                        text: Scratch.translate('repeat for blocks in tag [TAG] [CHAR]'),
                         branchCount: 1,
                         hideFromPalette: !nitroBolt,
                         arguments: {
@@ -8743,7 +8743,7 @@ Enjoy!! :D
                     {
                         opcode: 'repeatForTagData',
                         blockType: Scratch.BlockType.LOOP,
-                        text: 'repeat for blocks in tag [TAG] [CHAR] [DATA]',
+                        text: Scratch.translate('repeat for blocks in tag [TAG] [CHAR] [DATA]'),
                         branchCount: 1,
                         hideFromPalette: nitroBolt,
                         arguments: {
@@ -8764,7 +8764,7 @@ Enjoy!! :D
                     {
                         opcode: 'repeatForTagData_nitrobolt',
                         blockType: Scratch.BlockType.LOOP,
-                        text: 'repeat for blocks in tag [TAG] [CHAR] [DATA]',
+                        text: Scratch.translate('repeat for blocks in tag [TAG] [CHAR] [DATA]'),
                         branchCount: 1,
                         hideFromPalette: !nitroBolt,
                         arguments: {
@@ -8785,7 +8785,7 @@ Enjoy!! :D
                     {
                         opcode: 'repeatForEachChar',
                         blockType: Scratch.BlockType.LOOP,
-                        text: 'repeat for each character [CHAR]',
+                        text: Scratch.translate('repeat for each character [CHAR]'),
                         branchCount: 1,
                         hideFromPalette: nitroBolt,
                         arguments: {
@@ -8798,7 +8798,7 @@ Enjoy!! :D
                     {
                         opcode: 'repeatForEachChar_nitrobolt',
                         blockType: Scratch.BlockType.LOOP,
-                        text: 'repeat for each character [CHAR]',
+                        text: Scratch.translate('repeat for each character [CHAR]'),
                         branchCount: 1,
                         hideFromPalette: !nitroBolt,
                         arguments: {
@@ -8811,28 +8811,28 @@ Enjoy!! :D
                     {
                         opcode: 'currentCharIndex',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'character #',
+                        text: Scratch.translate('character #'),
                         canDragDuplicate: true,
                         hideFromPalette: true
                     },
                     {
                         opcode: 'currentCharIndex_nitrobolt',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'character #',
+                        text: Scratch.translate('character #'),
                         duplicateOnDrag: true,
                         hideFromPalette: true
                     },
                     {
                         opcode: 'currentTagData',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'tag data',
+                        text: Scratch.translate('tag data'),
                         canDragDuplicate: true,
                         hideFromPalette: true
                     },
                     {
                         opcode: 'currentTagData_nitrobolt',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'tag data',
+                        text: Scratch.translate('tag data'),
                         duplicateOnDrag: true,
                         hideFromPalette: true
                     },
@@ -8840,7 +8840,7 @@ Enjoy!! :D
                     {
                         opcode: 'repeatForCharInLine',
                         blockType: Scratch.BlockType.LOOP,
-                        text: 'repeat for each character in line [CHAR] [LINE]',
+                        text: Scratch.translate('repeat for each character in line [CHAR] [LINE]'),
                         branchCount: 1,
                         hideFromPalette: nitroBolt,
                         arguments: {
@@ -8857,7 +8857,7 @@ Enjoy!! :D
                     {
                         opcode: 'repeatForCharInLine_nitrobolt',
                         blockType: Scratch.BlockType.LOOP,
-                        text: 'repeat for each character in line [CHAR] [LINE]',
+                        text: Scratch.translate('repeat for each character in line [CHAR] [LINE]'),
                         branchCount: 1,
                         hideFromPalette: !nitroBolt,
                         arguments: {
@@ -8874,14 +8874,14 @@ Enjoy!! :D
                     {
                         opcode: 'currentLineIndex',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'line #',
+                        text: Scratch.translate('line #'),
                         canDragDuplicate: true,
                         hideFromPalette: true
                     },
                     {
                         opcode: 'currentLineIndex_nitrobolt',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'line #',
+                        text: Scratch.translate('line #'),
                         duplicateOnDrag: true,
                         hideFromPalette: true
                     },
@@ -8889,7 +8889,7 @@ Enjoy!! :D
                     {
                         opcode: 'repeatForEachWord',
                         blockType: Scratch.BlockType.LOOP,
-                        text: 'repeat for each word in text [WORD] [CHAR]',
+                        text: Scratch.translate('repeat for each word in text [WORD] [CHAR]'),
                         branchCount: 1,
                         hideFromPalette: nitroBolt,
                         arguments: {
@@ -8906,7 +8906,7 @@ Enjoy!! :D
                     {
                         opcode: 'repeatForEachWord_nitrobolt',
                         blockType: Scratch.BlockType.LOOP,
-                        text: 'repeat for each word in text [WORD] [CHAR]',
+                        text: Scratch.translate('repeat for each word in text [WORD] [CHAR]'),
                         branchCount: 1,
                         hideFromPalette: !nitroBolt,
                         arguments: {
@@ -8923,39 +8923,39 @@ Enjoy!! :D
                     {
                         opcode: 'currentWordIndex',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'word #',
+                        text: Scratch.translate('word #'),
                         canDragDuplicate: true,
                         hideFromPalette: true
                     },
                     {
                         opcode: 'currentWordIndex_nitrobolt',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'word #',
+                        text: Scratch.translate('word #'),
                         duplicateOnDrag: true,
                         hideFromPalette: true
                     },
                     {
                         opcode: 'currentWordValue',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'current word',
+                        text: Scratch.translate('current word'),
                         canDragDuplicate: true,
                         hideFromPalette: true
                     },
                     {
                         opcode: 'currentWordValue_nitrobolt',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'current word',
+                        text: Scratch.translate('current word'),
                         duplicateOnDrag: true,
                         hideFromPalette: true
                     },
                     {
                         blockType: Scratch.BlockType.LABEL,
-                        text: 'Character Transforms'
+                        text: Scratch.translate('Character Transforms')
                     },
                     {
                         opcode: 'setResetCharTransformsOnText',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'reset character transforms on show/type text [ENABLED]',
+                        text: Scratch.translate('reset character transforms on show/type text [ENABLED]'),
                         arguments: {
                             ENABLED: {
                                 type: Scratch.ArgumentType.STRING,
@@ -8968,7 +8968,7 @@ Enjoy!! :D
                     {
                         opcode: 'setCharPos',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set character [INDEX] position to x: [X] y: [Y]',
+                        text: Scratch.translate('set character [INDEX] position to x: [X] y: [Y]'),
                         arguments: {
                             INDEX: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -8987,7 +8987,7 @@ Enjoy!! :D
                     {
                         opcode: 'changeCharPos',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'change character [INDEX] position by x: [X] y: [Y]',
+                        text: Scratch.translate('change character [INDEX] position by x: [X] y: [Y]'),
                         arguments: {
                             INDEX: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9006,7 +9006,7 @@ Enjoy!! :D
                     {
                         opcode: 'setCharAxisPos',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set character [INDEX] [AXIS] to [VALUE]',
+                        text: Scratch.translate('set character [INDEX] [AXIS] to [VALUE]'),
                         arguments: {
                             INDEX: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9027,7 +9027,7 @@ Enjoy!! :D
                     {
                         opcode: 'setCharRotation',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set character [INDEX] rotation to [DEG] degrees',
+                        text: Scratch.translate('set character [INDEX] rotation to [DEG] degrees'),
                         arguments: {
                             INDEX: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9042,7 +9042,7 @@ Enjoy!! :D
                     {
                         opcode: 'changeCharRotation',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'change character [INDEX] rotation by [DEG] degrees',
+                        text: Scratch.translate('change character [INDEX] rotation by [DEG] degrees'),
                         arguments: {
                             INDEX: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9058,7 +9058,7 @@ Enjoy!! :D
                     {
                         opcode: 'setCharScale',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set character [INDEX] scale to [PCT] %',
+                        text: Scratch.translate('set character [INDEX] scale to [PCT] %'),
                         arguments: {
                             INDEX: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9073,7 +9073,7 @@ Enjoy!! :D
                     {
                         opcode: 'setCharacterDimensions',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set character [INDEX] dimension offsets x [X] y [Y]',
+                        text: Scratch.translate('set character [INDEX] dimension offsets x [X] y [Y]'),
                         arguments: {
                             INDEX: { type: Scratch.ArgumentType.NUMBER, defaultValue: 1 },
                             X: { type: Scratch.ArgumentType.NUMBER, defaultValue: 0 },
@@ -9083,7 +9083,7 @@ Enjoy!! :D
                     {
                         opcode: 'changeCharacterDimensions',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'change character [INDEX] dimension offsets by x [X] y [Y]',
+                        text: Scratch.translate('change character [INDEX] dimension offsets by x [X] y [Y]'),
                         arguments: {
                             INDEX: { type: Scratch.ArgumentType.NUMBER, defaultValue: 1 },
                             X: { type: Scratch.ArgumentType.NUMBER, defaultValue: 0 },
@@ -9093,7 +9093,7 @@ Enjoy!! :D
                     {
                         opcode: 'setCharOpacity',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set character [INDEX] opacity to [PCT] %',
+                        text: Scratch.translate('set character [INDEX] opacity to [PCT] %'),
                         arguments: {
                             INDEX: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9109,7 +9109,7 @@ Enjoy!! :D
                     {
                         opcode: 'setCharColor',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set character [INDEX] color to [COLOR]',
+                        text: Scratch.translate('set character [INDEX] color to [COLOR]'),
                         arguments: {
                             INDEX: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9123,7 +9123,7 @@ Enjoy!! :D
                     {
                         opcode: 'clearCharColor',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'clear character [INDEX] color override',
+                        text: Scratch.translate('clear character [INDEX] color override'),
                         arguments: {
                             INDEX: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9134,7 +9134,7 @@ Enjoy!! :D
                     {
                         opcode: 'setCharEffect',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set character [INDEX] [EFFECT] effect to [VALUE]',
+                        text: Scratch.translate('set character [INDEX] [EFFECT] effect to [VALUE]'),
                         arguments: {
                             INDEX: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9155,7 +9155,7 @@ Enjoy!! :D
                     {
                         opcode: 'animateChar',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'animate character [INDEX] [PROPERTY] to [VALUE] over [SECS] secs easing [EASING] [DIRECTION]',
+                        text: Scratch.translate('animate character [INDEX] [PROPERTY] to [VALUE] over [SECS] secs easing [EASING] [DIRECTION]'),
                         hideFromPalette: true,
                         arguments: {
                             INDEX: {
@@ -9190,7 +9190,7 @@ Enjoy!! :D
                     {
                         opcode: 'animateCharNew',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'animate character [INDEX] [PROPERTY] to [VALUE] over [SECS] secs easing [EASING] [DIRECTION] and [WAIT]',
+                        text: Scratch.translate('animate character [INDEX] [PROPERTY] to [VALUE] over [SECS] secs easing [EASING] [DIRECTION] and [WAIT]'),
                         arguments: {
                             INDEX: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9229,7 +9229,7 @@ Enjoy!! :D
                     {
                         opcode: 'stopCharAnimations',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'stop animations for character [INDEX]',
+                        text: Scratch.translate('stop animations for character [INDEX]'),
                         arguments: {
                             INDEX: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9242,13 +9242,13 @@ Enjoy!! :D
                         blockType: Scratch.BlockType.EVENT,
                         isEdgeActivated: false,
                         shouldRestartExistingThreads: false,
-                        text: 'when a character animation finishes'
+                        text: Scratch.translate('when a character animation finishes')
                     },
                     '---',
                     {
                         opcode: 'resetCharTransform',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'reset character [INDEX] transform',
+                        text: Scratch.translate('reset character [INDEX] transform'),
                         arguments: {
                             INDEX: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9259,16 +9259,16 @@ Enjoy!! :D
                     {
                         opcode: 'resetAllCharTransforms',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'reset all character transforms'
+                        text: Scratch.translate('reset all character transforms')
                     },
                     {
                         blockType: Scratch.BlockType.LABEL,
-                        text: 'Character Style'
+                        text: Scratch.translate('Character Style')
                     },
                     {
                         opcode: 'getCharacterStyle',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'style of character [INDEX] as JSON',
+                        text: Scratch.translate('style of character [INDEX] as JSON'),
                         arguments: {
                             INDEX: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9279,7 +9279,7 @@ Enjoy!! :D
                     {
                         opcode: 'setCharacterStyle',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set style of character [INDEX] to JSON [STYLE]',
+                        text: Scratch.translate('set style of character [INDEX] to JSON [STYLE]'),
                         arguments: {
                             INDEX: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9294,7 +9294,7 @@ Enjoy!! :D
                     {
                         opcode: 'resetCharacterStyle',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'reset style of character [INDEX]',
+                        text: Scratch.translate('reset style of character [INDEX]'),
                         arguments: {
                             INDEX: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9304,12 +9304,12 @@ Enjoy!! :D
                     },
                     {
                         blockType: Scratch.BlockType.LABEL,
-                        text: 'Character Mask'
+                        text: Scratch.translate('Character Mask')
                     },
                     {
                         opcode: 'setCharacterMaskTiling',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set sprite mask tiling to [TILING]',
+                        text: Scratch.translate('set sprite mask tiling to [TILING]'),
                         arguments: {
                             TILING: {
                                 type: Scratch.ArgumentType.STRING,
@@ -9322,7 +9322,7 @@ Enjoy!! :D
                     {
                         opcode: 'setCharacterMask',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set character [START] to [END] mask to costume [COSTUME]',
+                        text: Scratch.translate('set character [START] to [END] mask to costume [COSTUME]'),
                         arguments: {
                             START: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9342,7 +9342,7 @@ Enjoy!! :D
                     {
                         opcode: 'setCharacterMaskCoverage',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set character [START] to [END] mask coverage to [COVERAGE] %',
+                        text: Scratch.translate('set character [START] to [END] mask coverage to [COVERAGE] %'),
                         arguments: {
                             START: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9361,7 +9361,7 @@ Enjoy!! :D
                     {
                         opcode: 'setCharacterMaskDirection',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set character [START] to [END] mask direction to [DIRECTION]',
+                        text: Scratch.translate('set character [START] to [END] mask direction to [DIRECTION]'),
                         arguments: {
                             START: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9380,7 +9380,7 @@ Enjoy!! :D
                     {
                         opcode: 'setCharacterMaskSeamless',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set character [START] to [END] mask seamless [SEAMLESS]',
+                        text: Scratch.translate('set character [START] to [END] mask seamless [SEAMLESS]'),
                         arguments: {
                             START: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9400,7 +9400,7 @@ Enjoy!! :D
                     {
                         opcode: 'setCharacterMaskOpacity',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set character [START] to [END] mask opacity to [OPACITY] %',
+                        text: Scratch.translate('set character [START] to [END] mask opacity to [OPACITY] %'),
                         arguments: {
                             START: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9419,7 +9419,7 @@ Enjoy!! :D
                     {
                         opcode: 'setCharacterMaskBlur',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set character [START] to [END] mask blur to [BLUR]',
+                        text: Scratch.translate('set character [START] to [END] mask blur to [BLUR]'),
                         arguments: {
                             START: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9439,7 +9439,7 @@ Enjoy!! :D
                     {
                         opcode: 'setCharacterMaskPosition',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set character [START] to [END] mask position to x [X] y [Y]',
+                        text: Scratch.translate('set character [START] to [END] mask position to x [X] y [Y]'),
                         arguments: {
                             START: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9462,7 +9462,7 @@ Enjoy!! :D
                     {
                         opcode: 'changeCharacterMaskPosition',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'change character [START] to [END] mask position by x [X] y [Y]',
+                        text: Scratch.translate('change character [START] to [END] mask position by x [X] y [Y]'),
                         arguments: {
                             START: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9485,7 +9485,7 @@ Enjoy!! :D
                     {
                         opcode: 'setCharacterMaskZoom',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set character [START] to [END] mask zoom to [ZOOM] %',
+                        text: Scratch.translate('set character [START] to [END] mask zoom to [ZOOM] %'),
                         arguments: {
                             START: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9504,7 +9504,7 @@ Enjoy!! :D
                     {
                         opcode: 'setCharacterMaskRotation',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'set character [START] to [END] mask rotation to [ROTATION]',
+                        text: Scratch.translate('set character [START] to [END] mask rotation to [ROTATION]'),
                         arguments: {
                             START: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9524,7 +9524,7 @@ Enjoy!! :D
                     {
                         opcode: 'clearCharacterMask',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'clear character [START] to [END] mask',
+                        text: Scratch.translate('clear character [START] to [END] mask'),
                         arguments: {
                             START: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9539,12 +9539,12 @@ Enjoy!! :D
                     {
                         opcode: 'clearAllCharacterMasks',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'clear all character masks'
+                        text: Scratch.translate('clear all character masks')
                     },
                     {
                         opcode: 'characterHasMask',
                         blockType: Scratch.BlockType.BOOLEAN,
-                        text: 'character [INDEX] has a mask?',
+                        text: Scratch.translate('character [INDEX] has a mask?'),
                         arguments: {
                             INDEX: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9554,12 +9554,12 @@ Enjoy!! :D
                     },
                     {
                         blockType: Scratch.BlockType.LABEL,
-                        text: 'Performance'
+                        text: Scratch.translate('Performance')
                     },
                     {
                         opcode: 'setPerformanceEnabled',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'performance report [ENABLED]',
+                        text: Scratch.translate('performance report [ENABLED]'),
                         arguments: {
                             ENABLED: {
                                 type: Scratch.ArgumentType.STRING,
@@ -9571,17 +9571,17 @@ Enjoy!! :D
                     {
                         opcode: 'resetPerformance',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'reset performance stats'
+                        text: Scratch.translate('reset performance stats')
                     },
                     {
                         opcode: 'getPerformanceReport',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'performance report'
+                        text: Scratch.translate('performance report')
                     },
                     {
                         opcode: 'setGlyphWorkerEnabledBlock',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'glyph worker [ENABLED]',
+                        text: Scratch.translate('glyph worker [ENABLED]'),
                         arguments: {
                             ENABLED: {
                                 type: Scratch.ArgumentType.STRING,
@@ -9593,16 +9593,16 @@ Enjoy!! :D
                     {
                         opcode: 'getGlyphWorkerStatusBlock',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'glyph worker status'
+                        text: Scratch.translate('glyph worker status')
                     },
                     {
                         blockType: Scratch.BlockType.LABEL,
-                        text: 'Text Info'
+                        text: Scratch.translate('Text Info')
                     },
                     {
                         opcode: 'getCharX',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'x position of character [INDEX]',
+                        text: Scratch.translate('x position of character [INDEX]'),
                         arguments: {
                             INDEX: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9613,7 +9613,7 @@ Enjoy!! :D
                     {
                         opcode: 'getCharY',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'y position of character [INDEX]',
+                        text: Scratch.translate('y position of character [INDEX]'),
                         arguments: {
                             INDEX: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9624,7 +9624,7 @@ Enjoy!! :D
                     {
                         opcode: 'getCharAt',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'character [INDEX] of the text',
+                        text: Scratch.translate('character [INDEX] of the text'),
                         arguments: {
                             INDEX: {
                                 type: Scratch.ArgumentType.NUMBER,
@@ -9635,7 +9635,7 @@ Enjoy!! :D
                     {
                         opcode: 'getCharDimension',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'character [INDEX] [DIMENSION]',
+                        text: Scratch.translate('character [INDEX] [DIMENSION]'),
                         disableMonitor: true,
                         arguments: {
                             INDEX: {
@@ -9653,43 +9653,43 @@ Enjoy!! :D
                     {
                         opcode: 'getCharCount',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'number of characters'
+                        text: Scratch.translate('number of characters')
                     },
                     {
                         opcode: 'getPlainText',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'displayed text (no markup)'
+                        text: Scratch.translate('displayed text (no markup)')
                     },
                     {
                         opcode: 'getFinalText',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'total final text (no markup)'
+                        text: Scratch.translate('total final text (no markup)')
                     },
                     {
                         opcode: 'getTotalText',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'total text (including markup)'
+                        text: Scratch.translate('total text (including markup)')
                     },
                     {
                         opcode: 'getExactTextWidth',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'text width',
+                        text: Scratch.translate('text width'),
                         disableMonitor: true
                     },
                     {
                         opcode: 'getExactTextHeight',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'text height',
+                        text: Scratch.translate('text height'),
                         disableMonitor: true
                     },
                     {
                         blockType: Scratch.BlockType.LABEL,
-                        text: 'Markup Helpers'
+                        text: Scratch.translate('Markup Helpers')
                     },
                     {
                         opcode: 'colorMarkup',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'color [TEXT] as [COLOR]',
+                        text: Scratch.translate('color [TEXT] as [COLOR]'),
                         arguments: {
                             TEXT: {
                                 type: Scratch.ArgumentType.STRING,
@@ -9703,7 +9703,7 @@ Enjoy!! :D
                     {
                         opcode: 'gradientMarkup',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'gradient [TEXT] with colors [COLORS] as [TYPE] at angle [ANGLE]',
+                        text: Scratch.translate('gradient [TEXT] with colors [COLORS] as [TYPE] at angle [ANGLE]'),
                         arguments: {
                             TEXT: {
                                 type: Scratch.ArgumentType.STRING,
@@ -9727,7 +9727,7 @@ Enjoy!! :D
                     {
                         opcode: 'shadowMarkup',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'shadow [TEXT] with color [COLOR] opacity [OPACITY] % blur [BLUR] offset x [OFFSET_X] y [OFFSET_Y]',
+                        text: Scratch.translate('shadow [TEXT] with color [COLOR] opacity [OPACITY] % blur [BLUR] offset x [OFFSET_X] y [OFFSET_Y]'),
                         arguments: {
                             TEXT: {
                                 type: Scratch.ArgumentType.STRING,
@@ -9757,7 +9757,7 @@ Enjoy!! :D
                     {
                         opcode: 'borderMarkup',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'border [TEXT] with color [COLOR] opacity [OPACITY] % size [SIZE]',
+                        text: Scratch.translate('border [TEXT] with color [COLOR] opacity [OPACITY] % size [SIZE]'),
                         arguments: {
                             TEXT: {
                                 type: Scratch.ArgumentType.STRING,
@@ -9779,7 +9779,7 @@ Enjoy!! :D
                     {
                         opcode: 'arrangeMarkup',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'arrange [TEXT] using shape code [CODE]',
+                        text: Scratch.translate('arrange [TEXT] using shape code [CODE]'),
                         arguments: {
                             TEXT: {
                                 type: Scratch.ArgumentType.STRING,
@@ -9794,7 +9794,7 @@ Enjoy!! :D
                     {
                         opcode: 'arrangementCodePreset',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'shape code preset [SHAPE] size [SIZE]',
+                        text: Scratch.translate('shape code preset [SHAPE] size [SIZE]'),
                         arguments: {
                             SHAPE: {
                                 type: Scratch.ArgumentType.STRING,
@@ -9810,7 +9810,7 @@ Enjoy!! :D
                     {
                         opcode: 'dimensionsMarkup',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'dimensions of [TEXT] offset by x [X] and y [Y]',
+                        text: Scratch.translate('dimensions of [TEXT] offset by x [X] and y [Y]'),
                         arguments: {
                             TEXT: {
                                 type: Scratch.ArgumentType.STRING,
@@ -9829,7 +9829,7 @@ Enjoy!! :D
                     {
                         opcode: 'perspectiveMarkup',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'perspective [TEXT] to x [X] y [Y] rotation [ROTATION] scale [SCALE] %',
+                        text: Scratch.translate('perspective [TEXT] to x [X] y [Y] rotation [ROTATION] scale [SCALE] %'),
                         arguments: {
                             TEXT: {
                                 type: Scratch.ArgumentType.STRING,
@@ -9856,7 +9856,7 @@ Enjoy!! :D
                     {
                         opcode: 'styleMarkup',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'style [TEXT] as [STYLE]',
+                        text: Scratch.translate('style [TEXT] as [STYLE]'),
                         arguments: {
                             TEXT: {
                                 type: Scratch.ArgumentType.STRING,
@@ -9872,7 +9872,7 @@ Enjoy!! :D
                     {
                         opcode: 'sizeMarkup',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'size [TEXT] as [SIZE]',
+                        text: Scratch.translate('size [TEXT] as [SIZE]'),
                         arguments: {
                             TEXT: {
                                 type: Scratch.ArgumentType.STRING,
@@ -9887,7 +9887,7 @@ Enjoy!! :D
                     {
                         opcode: 'blurMarkup',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'blur [TEXT] by [INTENSITY] %',
+                        text: Scratch.translate('blur [TEXT] by [INTENSITY] %'),
                         arguments: {
                             TEXT: {
                                 type: Scratch.ArgumentType.STRING,
@@ -9902,7 +9902,7 @@ Enjoy!! :D
                     {
                         opcode: 'layerMarkup',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'layer [TEXT] on layer [LAYER]',
+                        text: Scratch.translate('layer [TEXT] on layer [LAYER]'),
                         arguments: {
                             TEXT: {
                                 type: Scratch.ArgumentType.STRING,
@@ -9917,7 +9917,7 @@ Enjoy!! :D
                     {
                         opcode: 'effectMarkup',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'apply [EFFECT] effect [VALUE] to [TEXT]',
+                        text: Scratch.translate('apply [EFFECT] effect [VALUE] to [TEXT]'),
                         arguments: {
                             TEXT: {
                                 type: Scratch.ArgumentType.STRING,
@@ -9937,7 +9937,7 @@ Enjoy!! :D
                     {
                         opcode: 'fontMarkup',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'font [TEXT] as [FONT]',
+                        text: Scratch.translate('font [TEXT] as [FONT]'),
                         arguments: {
                             TEXT: {
                                 type: Scratch.ArgumentType.STRING,
@@ -9953,7 +9953,7 @@ Enjoy!! :D
                     {
                         opcode: 'tagMarkup',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'tag [TEXT] as [TAG]',
+                        text: Scratch.translate('tag [TEXT] as [TAG]'),
                         arguments: {
                             TEXT: {
                                 type: Scratch.ArgumentType.STRING,
@@ -9968,7 +9968,7 @@ Enjoy!! :D
                     {
                         opcode: 'tagDataMarkup',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'tag [TEXT] as [TAG] with data [DATA]',
+                        text: Scratch.translate('tag [TEXT] as [TAG] with data [DATA]'),
                         arguments: {
                             TEXT: {
                                 type: Scratch.ArgumentType.STRING,
@@ -9987,7 +9987,7 @@ Enjoy!! :D
                     {
                         opcode: 'waitMarkup',
                         blockType: Scratch.BlockType.REPORTER,
-                        text: 'wait [SECONDS] seconds',
+                        text: Scratch.translate('wait [SECONDS] seconds'),
                         arguments: {
                             SECONDS: {
                                 type: Scratch.ArgumentType.NUMBER,
