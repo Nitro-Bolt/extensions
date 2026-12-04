@@ -31,7 +31,7 @@ Enjoy!! :D
   let rendererMaxTextureGl = null;
 
   function refreshRendererMaxTextureSize() {
-    const gl = runtime.renderer && runtime.renderer.gl;
+    const gl = runtime.renderer.gl;
     if (!gl || gl === rendererMaxTextureGl || gl.isContextLost())
       return rendererMaxTextureSize;
     rendererMaxTextureGl = gl;
@@ -3540,7 +3540,7 @@ Enjoy!! :D
   }
 
   function rasterizeCostumeFromSkin(costume, targetName, smoothing = true) {
-    if (!runtime.renderer || typeof costume.skinId !== "number") return null;
+    if (typeof costume.skinId !== "number") return null;
     const renderer = runtime.renderer;
     const skin = renderer._allSkins && renderer._allSkins[costume.skinId];
     if (!skin) return null;
@@ -10448,7 +10448,7 @@ Enjoy!! :D
     }
 
     getInfo() {
-      const nitroBolt = !!Scratch.extensions.isNitroBolt;
+      const nitroBolt = Scratch.extensions.isNitroBolt;
       return {
         id: "g1nxIrisText",
         name: Scratch.translate("Iris Text"),
