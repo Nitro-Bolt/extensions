@@ -7967,7 +7967,7 @@ Enjoy!! :D
             const nitroBolt = !!Scratch.extensions.isNitroBolt;
             return {
                 id: 'g1nxIrisText',
-                name: 'Iris Text',
+                name: Scratch.translate("Iris Text"),
                 docsURI: 'https://hackmd.io/@Gen1x01/iris-text',
                 color1: colorPrimary,
                 color2: colorSecondary,
