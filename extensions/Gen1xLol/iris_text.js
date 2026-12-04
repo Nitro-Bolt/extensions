@@ -1,4 +1,9 @@
-// MIT License
+// Name: Iris Text
+// ID: g1nxIrisText
+// Description: A heavily-expanded text engine loosely based on Animated Text! Adds support for rich text, per-character control, and more!
+// By: Gen1xLol <https://scratch.mit.edu/users/Gen1xLol/>
+// License: MIT
+
 /*
 Iris Text by Gen1x - 2026
 
