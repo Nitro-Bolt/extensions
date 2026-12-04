@@ -633,19 +633,13 @@
 
     getSpriteVariable({ ID, NAME }) {
       const sprite = this.findSprite(ID);
-      const variable = sprite?.lookupVariableByNameAndType(
-        Cast.toString(NAME),
-        ""
-      );
+      const variable = sprite?.lookupVariableByNameAndType(Cast.toString(NAME), "");
       return variable ? variable.value : "";
     }
 
     setSpriteVariable({ ID, NAME, VALUE }) {
       const sprite = this.findSprite(ID);
-      const variable = sprite?.lookupVariableByNameAndType(
-        Cast.toString(NAME),
-        ""
-      );
+      const variable = sprite?.lookupVariableByNameAndType(Cast.toString(NAME), "");
       if (variable) {
         variable.value = VALUE;
       }
