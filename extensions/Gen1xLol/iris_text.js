@@ -1,3 +1,4 @@
+// MIT License
 /*
 Iris Text by Gen1x - 2026
 
