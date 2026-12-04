@@ -9981,9 +9981,9 @@ Enjoy!! :D
       const skinId = renderer._nextSkinId++;
       const skin = new BitmapSkin(skinId, renderer);
       installLinearFiltering(skin, state);
-      skin.setBitmap(canvas, resolution || destScale, rotationCenter);
       renderer._allSkins[skinId] = skin;
       state.skinId = skinId;
+      skin.setBitmap(canvas, resolution || destScale, rotationCenter);
     } else {
       renderer.updateBitmapSkin(
         state.skinId,
