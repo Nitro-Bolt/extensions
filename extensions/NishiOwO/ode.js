@@ -938,6 +938,7 @@
     getInfo() {
       let base = {
         id: "nishiowoOde",
+        externalCommunication: false,
         name: Scratch.translate("ODE"),
         blockIconURI: blockIconURI,
         color1: "#444444",

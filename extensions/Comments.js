@@ -12,6 +12,7 @@
     getInfo() {
       return {
         id: "comments",
+        externalCommunication: false,
         name: Scratch.translate("Comments"),
         color1: "#E4DB8C",
         color2: "#C6BE79",

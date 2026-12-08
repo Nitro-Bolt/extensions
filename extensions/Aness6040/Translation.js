@@ -62,6 +62,7 @@
     getInfo() {
       return {
         id: "anessi18n",
+        externalCommunication: false,
         name: Scratch.translate("Translation (i18n)"),
         color1: "#5b3cc4",
         color2: "#4b2fa3",

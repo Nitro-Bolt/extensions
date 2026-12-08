@@ -28,6 +28,7 @@
     getInfo() {
       return {
         id: extensionId,
+        externalCommunication: false,
         name: Scratch.translate("Temporary Variables"),
         color1: "#FF794D",
         color2: "#FF6735",

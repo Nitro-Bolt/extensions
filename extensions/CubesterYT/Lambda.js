@@ -27,6 +27,7 @@
     getInfo() {
       return {
         id: "cubesterLambda",
+        externalCommunication: false,
         name: Scratch.translate("Lambda"),
         color1: "#FF894D",
         menuIconURI: icon,

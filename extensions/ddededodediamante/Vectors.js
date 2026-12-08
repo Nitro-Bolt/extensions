@@ -15,6 +15,7 @@
     getInfo() {
       return {
         id: "ddeVectors",
+        externalCommunication: false,
         name: Scratch.translate("Vectors"),
         color1: "#5BB998",
         blocks: [

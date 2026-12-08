@@ -248,6 +248,7 @@
     getInfo() {
       return {
         id: "jeremygamerTweening",
+        externalCommunication: false,
         name: Scratch.translate("Tweening"),
         blocks: [
           {

@@ -86,6 +86,7 @@
     getInfo() {
       return {
         id: "ddeSprites",
+        externalCommunication: false,
         name: Scratch.translate("Sprites"),
         color1: "#737FFF",
         blocks: [
