@@ -340,7 +340,7 @@
               { text: Scratch.translate("layer"), value: "layer" },
               { text: Scratch.translate("volume"), value: "volume" },
               { text: Scratch.translate("name"), value: "name" },
-              { text: Scratch.translate("visible"), value: "visible" },
+              { text: Scratch.translate("visibility"), value: "visible" },
               { text: Scratch.translate("draggable"), value: "draggable" },
             ],
             mutator: {
