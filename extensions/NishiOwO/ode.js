@@ -207,7 +207,7 @@
     ode = ODEWASM; // eslint-disable-line
   } else {
     ode = await Scratch.external.evalAndReturn(
-      "https://raw.githubusercontent.com/NishiOwO/tw-ode/e5f54b5e05ae363e937740af0c81b217e06c15e8/odejs.js",
+      "https://raw.githubusercontent.com/NishiOwO/tw-ode/0bce21ee63fa2a5067e877b57cc36d3c3ba95662/odejs.js",
       "ODEWASM"
     );
   }
@@ -938,7 +938,6 @@
     getInfo() {
       let base = {
         id: "nishiowoOde",
-        externalCommunication: false,
         name: Scratch.translate("ODE"),
         blockIconURI: blockIconURI,
         color1: "#444444",
@@ -1778,6 +1777,9 @@
     resetAll() {
       for (let i in worlds) this.worldDestroy({ WORLD: i });
       worlds = {};
+      geoms = {};
+      bodies = {};
+      joints = {};
 
       dCloseODE();
       dInitODE2(0);
@@ -1807,11 +1809,15 @@
 
       if (!worlds[world]) return;
 
+      dJointGroupDestroy(worlds[world].contactGroup);
+      for (let i in geoms) {
+        if (geoms[i].world == world) dGeomCustomDestroy(geoms[i].geom);
+      }
+
       geoms = obj_exclude(geoms, "world", world);
       bodies = obj_exclude(bodies, "world", world);
       joints = obj_exclude(joints, "world", world);
 
-      dJointGroupDestroy(worlds[world].contactGroup);
       dSpaceDestroy(worlds[world].space);
       dWorldDestroy(worlds[world].world);
       delete worlds[world];
@@ -1915,6 +1921,7 @@
       dBodyDestroy(bodies[body].body);
 
       for (let i of bodies[body].geoms) {
+        if (!geoms[i]) continue;
         dGeomCustomDestroy(geoms[i].geom);
 
         delete geoms[i];
@@ -2331,21 +2338,18 @@
 
       if (!geoms[geom]) return;
 
-      dGeomCustomDestroy(geoms[geom].geom);
+      const body = geoms[geom].body;
+      let destroyBody = false;
 
-      if (geoms[geom].body) {
-        const body = geoms[geom].body;
-
-        if (bodies[body].geoms.length == 1) {
-          this.bodyDestroy({ BODY: body });
-        } else {
-          bodies[body].geoms.splice(bodies[body].geoms.indexOf(geom), 1);
-
-          dGeomCustomDestroy(geoms[geom].geom);
-        }
+      if (body && bodies[body]) {
+        bodies[body].geoms = bodies[body].geoms.filter((x) => x != geom);
+        destroyBody = bodies[body].geoms.length == 0;
       }
 
+      dGeomCustomDestroy(geoms[geom].geom);
       delete geoms[geom];
+
+      if (destroyBody) this.bodyDestroy({ BODY: body });
     }
 
     geomAssociateBody(args) {
@@ -2355,11 +2359,17 @@
 
       if (!geoms[geom]) return "";
       if (!bodies[body]) return "";
+      if (geoms[geom].world != bodies[body].world) return "";
+
+      if (geoms[geom].body && bodies[geoms[geom].body]) {
+        const oldBody = geoms[geom].body;
+        bodies[oldBody].geoms = bodies[oldBody].geoms.filter((x) => x != geom);
+      }
 
       dGeomSetBody(geoms[geom].geom, bodies[body].body);
       geoms[geom].body = body;
 
-      bodies[body].geoms.push(geom);
+      if (!bodies[body].geoms.includes(geom)) bodies[body].geoms.push(geom);
 
       dBodyInitMass(bodies[body].body, mass);
     }
@@ -2473,6 +2483,7 @@
       const body2 = Scratch.Cast.toString(args.BODY2);
 
       if (!bodies[body1] || !bodies[body2]) return;
+      if (bodies[body1].world != bodies[body2].world) return;
 
       let m;
       switch (joint) {
@@ -2520,6 +2531,8 @@
           break;
       }
 
+      if (!m) return;
+
       const key = new_obj_key(joints);
 
       joints[key] = {
@@ -2548,8 +2561,6 @@
       const joint = Scratch.Cast.toString(args.JOINT);
 
       if (!joints[joint]) return [];
-
-      const ptr = Module._malloc(Module.HEAPF64.BYTES_PER_ELEMENT * 4);
 
       let m;
       switch (joints[joint].type) {
@@ -2585,7 +2596,9 @@
           break;
       }
       if (!m) return [];
-      m(joints[joint].type, ptr);
+
+      const ptr = Module._malloc(Module.HEAPF64.BYTES_PER_ELEMENT * 4);
+      m(joints[joint].joint, ptr);
 
       const c = f64_view(ptr);
 
@@ -2645,8 +2658,6 @@
 
       if (!joints[joint]) return [];
 
-      const ptr = Module._malloc(Module.HEAPF64.BYTES_PER_ELEMENT * 4);
-
       let m;
       switch (joints[joint].type) {
         case dJointCreateBall:
@@ -2675,7 +2686,9 @@
           break;
       }
       if (!m) return [];
-      m(joints[joint].type, ptr);
+
+      const ptr = Module._malloc(Module.HEAPF64.BYTES_PER_ELEMENT * 4);
+      m(joints[joint].joint, ptr);
 
       const c = f64_view(ptr);
 
@@ -2717,8 +2730,6 @@
 
       if (!joints[joint]) return [];
 
-      const ptr = Module._malloc(Module.HEAPF64.BYTES_PER_ELEMENT * 4);
-
       let m;
       switch (joints[joint].type) {
         case dJointCreateHinge:
@@ -2753,7 +2764,9 @@
           break;
       }
       if (!m) return [];
-      m(joints[joint].type, ptr);
+
+      const ptr = Module._malloc(Module.HEAPF64.BYTES_PER_ELEMENT * 4);
+      m(joints[joint].joint, ptr);
 
       const c = f64_view(ptr);
 
@@ -2813,8 +2826,6 @@
 
       if (!joints[joint]) return [];
 
-      const ptr = Module._malloc(Module.HEAPF64.BYTES_PER_ELEMENT * 4);
-
       let m;
       switch (joints[joint].type) {
         case dJointCreateHinge2:
@@ -2834,7 +2845,9 @@
           break;
       }
       if (!m) return [];
-      m(joints[joint].type, ptr);
+
+      const ptr = Module._malloc(Module.HEAPF64.BYTES_PER_ELEMENT * 4);
+      m(joints[joint].joint, ptr);
 
       const c = f64_view(ptr);
 
@@ -2879,8 +2892,6 @@
 
       if (!joints[joint]) return [];
 
-      const ptr = Module._malloc(Module.HEAPF64.BYTES_PER_ELEMENT * 4);
-
       let m;
       switch (joints[joint].type) {
         case dJointCreatePU:
@@ -2888,7 +2899,9 @@
           break;
       }
       if (!m) return [];
-      m(joints[joint].type, ptr);
+
+      const ptr = Module._malloc(Module.HEAPF64.BYTES_PER_ELEMENT * 4);
+      m(joints[joint].joint, ptr);
 
       const c = f64_view(ptr);
 
@@ -2997,7 +3010,7 @@
       }
       if (!m) return 0;
 
-      return m(joints[joint].type) * (180 / Math.PI);
+      return m(joints[joint].joint) * (180 / Math.PI);
     }
 
     _jointSetPrimaryAngle(args) {}
@@ -3024,7 +3037,7 @@
       }
       if (!m) return 0;
 
-      return m(joints[joint].type) * (180 / Math.PI);
+      return m(joints[joint].joint) * (180 / Math.PI);
     }
 
     _jointSetSecondaryAngle(args) {}
