@@ -8,8 +8,8 @@
       "sha256": "01d3dc24596fd5024be627952cc1985d954a1d7fdc338423d6a8ae6bba9e519b",
       "contentType": "application/octet-stream"
     },
-    "https://raw.githubusercontent.com/NishiOwO/tw-ode/e5f54b5e05ae363e937740af0c81b217e06c15e8/odejs.js": {
-      "sha256": "c234c65d9f13c93a7a69ba1e1b613a6e0a5ac9f84f50a68c0bdf962cd5ad2afb",
+    "https://raw.githubusercontent.com/NishiOwO/tw-ode/0bce21ee63fa2a5067e877b57cc36d3c3ba95662/odejs.js": {
+      "sha256": "b4b9456f4ae55d8e9b476bd7740a552f13c645b7c8fe19574f94f1d5b1eb54a7",
       "contentType": "text/plain; charset=utf-8"
     },
     "https://raw.githubusercontent.com/pyrite-dev/pmidi/a80f709880ea499600035e6cd4718a815ed92807/web/audioplayer.js": {
