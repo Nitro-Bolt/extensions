@@ -4,7 +4,7 @@
 // By: CubesterYT <https://scratch.mit.edu/users/CubesterYT/>
 // License: MPL-2.0
 
-// Version V.1.0.0
+// Version V.1.1.0
 
 (function (Scratch) {
   "use strict";
@@ -15,14 +15,18 @@
   const hasOwn = (object, property) =>
     Object.prototype.hasOwnProperty.call(object, property);
 
-  const compileOwner = (type) => `
-      ${type} === "sprite"
-        ? target.sprite
-        : ${type} === "target"
-          ? target
-          : ${type} === "thread"
-            ? thread
-            : runtime`;
+  const getOwner = (type, util, compiled) => {
+    switch (type) {
+      case compiled ? '"sprite"' : "sprite":
+        return compiled ? "target.sprite" : util.target.sprite;
+      case compiled ? '"target"' : "target":
+        return compiled ? "target" : util.target;
+      case compiled ? '"thread"' : "thread":
+        return compiled ? "thread" : util.thread;
+      default:
+        return compiled ? "runtime" : util.runtime;
+    }
+  };
 
   class TemporaryVariables {
     getInfo() {
@@ -204,11 +208,10 @@
     }
 
     compileVariable(args) {
-      return `((type, name) => {
-        const owner = ${compileOwner("type")};
+      return `((owner, name) => {
         const variables = owner[Symbol.for("${variablesKey}")];
         return variables && Object.prototype.hasOwnProperty.call(variables, name) ? variables[name] : "";
-      })(${args.TYPE}, ${args.VARIABLE})`;
+      })(${getOwner(args.TYPE, null, true)}, ${args.VARIABLE})`;
     }
 
     variableExists(args, util) {
@@ -217,11 +220,10 @@
     }
 
     compileVariableExists(args) {
-      return `((type, name) => {
-        const owner = ${compileOwner("type")};
+      return `((owner, name) => {
         const variables = owner[Symbol.for("${variablesKey}")];
         return variables ? Object.prototype.hasOwnProperty.call(variables, name) : false;
-      })(${args.TYPE}, ${args.VARIABLE})`;
+      })(${getOwner(args.TYPE, null, true)}, ${args.VARIABLE})`;
     }
 
     allVariables(args, util) {
@@ -230,11 +232,10 @@
     }
 
     compileAllVariables(args) {
-      return `((type) => {
-        const owner = ${compileOwner("type")};
+      return `((owner) => {
         const variables = owner[Symbol.for("${variablesKey}")];
         return variables ? Object.keys(variables) : [];
-      })(${args.TYPE})`;
+      })(${getOwner(args.TYPE, null, true)})`;
     }
 
     setVariable(args, util) {
@@ -242,16 +243,14 @@
     }
 
     compileSetVariable(args, util) {
-      const type = util.localVariables.next();
       const name = util.localVariables.next();
       const value = util.localVariables.next();
       const owner = util.localVariables.next();
       const key = util.localVariables.next();
       const variables = util.localVariables.next();
-      return `const ${type} = ${args.TYPE};
+      return `const ${owner} = ${getOwner(args.TYPE, null, true)};
         const ${name} = ${args.VARIABLE};
         const ${value} = ${args.VALUE};
-        const ${owner} = ${compileOwner(type)};
         const ${key} = Symbol.for("${variablesKey}");
         const ${variables} = ${owner}[${key}] || (${owner}[${key}] = Object.create(null));
         ${variables}[${name}] = ${value};\n`;
@@ -266,18 +265,14 @@
     }
 
     compileChangeVariableBy(args, util) {
-      const type = util.localVariables.next();
       const name = util.localVariables.next();
       const value = util.localVariables.next();
-      const owner = util.localVariables.next();
       const variables = util.localVariables.next();
       const currentNumber = util.localVariables.next();
       const changeNumber = util.localVariables.next();
-      return `const ${type} = ${args.TYPE};
-        const ${name} = ${args.VARIABLE};
+      return `const ${name} = ${args.VARIABLE};
         const ${value} = ${args.VALUE};
-        const ${owner} = ${compileOwner(type)};
-        const ${variables} = ${owner}[Symbol.for("${variablesKey}")];
+        const ${variables} = ${getOwner(args.TYPE, null, true)}[Symbol.for("${variablesKey}")];
         if (${variables} && Object.prototype.hasOwnProperty.call(${variables}, ${name})) {
           const ${currentNumber} = +${variables}[${name}];
           const ${changeNumber} = +${value};
@@ -309,7 +304,6 @@
 
     compileForEachVariable(args, util) {
       const branch = util.compileBranch(1, true);
-      const type = util.localVariables.next();
       const name = util.localVariables.next();
       const owner = util.localVariables.next();
       const key = util.localVariables.next();
@@ -326,14 +320,13 @@
         const ${start} = Math.round(${startNumber} === ${startNumber} ? ${startNumber} : 0);
         const ${end} = Math.round(${endNumber} === ${endNumber} ? ${endNumber} : 0);
         const ${step} = ${start} <= ${end} ? 1 : -1;
+        const ${owner} = ${getOwner(args.TYPE, null, true)};
         for (
           let ${index} = ${start};
           ${step} > 0 ? ${index} <= ${end} : ${index} >= ${end};
           ${index} += ${step}
         ) {
-          const ${type} = ${args.TYPE};
           const ${name} = ${args.VARIABLE};
-          const ${owner} = ${compileOwner(type)};
           const ${variables} = ${owner}[${key}] || (${owner}[${key}] = Object.create(null));
           ${variables}[${name}] = ${index};
           ${branch}
@@ -346,50 +339,28 @@
     }
 
     compileDeleteVariable(args, util) {
-      const type = util.localVariables.next();
       const name = util.localVariables.next();
-      const owner = util.localVariables.next();
       const variables = util.localVariables.next();
-      return `const ${type} = ${args.TYPE};
-        const ${name} = ${args.VARIABLE};
-        const ${owner} = ${compileOwner(type)};
-        const ${variables} = ${owner}[Symbol.for("${variablesKey}")];
+      return `const ${name} = ${args.VARIABLE};
+        const ${variables} = ${getOwner(args.TYPE, null, true)}[Symbol.for("${variablesKey}")];
         if (${variables}) delete ${variables}[${name}];\n`;
     }
 
     deleteAllVariables(args, util) {
-      const owner = this._getOwner(args.TYPE, util);
+      const owner = getOwner(args.TYPE, util);
       delete owner[variablesSymbol];
     }
 
-    compileDeleteAllVariables(args, util) {
-      const type = util.localVariables.next();
-      const owner = util.localVariables.next();
-      return `const ${type} = ${args.TYPE};
-        const ${owner} = ${compileOwner(type)};
-        delete ${owner}[Symbol.for("${variablesKey}")];\n`;
-    }
-
-    _getOwner(type, util) {
-      switch (type) {
-        case "sprite":
-          return util.target.sprite;
-        case "target":
-          return util.target;
-        case "thread":
-          return util.thread;
-        case "runtime":
-        default:
-          return util.runtime;
-      }
+    compileDeleteAllVariables(args) {
+      return `delete ${getOwner(args.TYPE, null, true)}[Symbol.for("${variablesKey}")];\n`;
     }
 
     _getVariables(type, util) {
-      return this._getOwner(type, util)[variablesSymbol];
+      return getOwner(type, util)[variablesSymbol];
     }
 
     _getOrCreateVariables(type, util) {
-      const owner = this._getOwner(type, util);
+      const owner = getOwner(type, util);
       return (
         owner[variablesSymbol] || (owner[variablesSymbol] = Object.create(null))
       );
